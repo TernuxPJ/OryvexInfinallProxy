@@ -1,0 +1,36 @@
+name: CI (Tests & Package Dry-Run)
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-and-verify:
+    name: Node 22 Test Suite & Packaging Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run full test suite
+        run: npm test
+
+      - name: Verify Windows bundle build
+        run: bash packaging/build-windows.sh
+
+      - name: Verify Linux .deb (--no-node) build
+        run: bash packaging/build-deb.sh --no-node

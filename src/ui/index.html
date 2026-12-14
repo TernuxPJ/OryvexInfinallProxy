@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OryvexInfinallProxy — Control Panel</title>
+<link rel="icon" type="image/png" href="/panel/icon.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="stylesheet" href="/panel/styles.css">
+</head>
+<body>
+<div id="app" class="app" hidden>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <img src="/panel/icon.png" alt="OryvexInfinallProxy" width="38" height="38">
+      </div>
+      <div class="brand-text">
+        <strong>OryvexInfinallProxy</strong>
+        <span id="brandSub">Control panel</span>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <button class="nav-item active" data-view="dashboard">
+        <span class="ico">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        </span>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-item" data-view="accounts">
+        <span class="ico">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </span>
+        <span>Accounts</span><span class="badge" id="badgeAccounts">0</span>
+      </button>
+      <button class="nav-item" data-view="keys">
+        <span class="ico">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+        </span>
+        <span>API keys</span>
+      </button>
+      <button class="nav-item" data-view="models">
+        <span class="ico">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+        </span>
+        <span>Models</span>
+      </button>
+      <button class="nav-item" data-view="logs">
+        <span class="ico">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+        </span>
+        <span>Logs</span>
+      </button>
+      <button class="nav-item" data-view="settings">
+        <span class="ico">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        </span>
+        <span>Settings</span>
+      </button>
+      <button class="nav-item" data-view="about">
+        <span class="ico">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        </span>
+        <span>About</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="conn" id="conn">
+        <span class="dot"></span><span id="connText">Connecting</span>
+      </div>
+      <div class="ver" id="verText"></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="pageTitle">Dashboard</h1>
+        <p id="pageSub" class="sub">Overall service and account health</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn ghost" id="btnRefresh">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+          <span>Refresh</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="view" id="view-dashboard">
+      <div class="cards">
+        <div class="card stat">
+          <div class="stat-label">Active accounts</div>
+          <div class="stat-value" id="stAccounts">—</div>
+          <div class="stat-note" id="stAccountsNote"></div>
+        </div>
+        <div class="card stat">
+          <div class="stat-label">Requests today</div>
+          <div class="stat-value" id="stRequests">—</div>
+          <div class="stat-note" id="stRequestsNote"></div>
+        </div>
+        <div class="card stat">
+          <div class="stat-label">Tokens used</div>
+          <div class="stat-value" id="stTokens">—</div>
+          <div class="stat-note">Estimated from text</div>
+        </div>
+        <div class="card stat">
+          <div class="stat-label">Error rate</div>
+          <div class="stat-value" id="stErrors">—</div>
+          <div class="stat-note" id="stErrorsNote"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>Last seven days</h2>
+            <span class="muted" id="chartRange"></span>
+          </div>
+          <div class="chart" id="chart"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Account health</h2>
+            <button class="link" data-goto="accounts">Manage</button>
+          </div>
+          <div class="health" id="health"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Quick connect</h2>
+          <span class="muted">OpenAI-compatible base URL &amp; API key</span>
+        </div>
+        <div class="quick" id="quick"></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-accounts" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h2>Add an account</h2>
+          <div class="seg" id="addMode">
+            <button class="seg-btn active" data-mode="otp">One-time code</button>
+            <button class="seg-btn" data-mode="password">Email and password</button>
+          </div>
+        </div>
+
+        <form class="form" id="formOtp">
+          <div class="row">
+            <label>Email
+              <input type="email" name="email" placeholder="you@example.com" required autocomplete="username">
+            </label>
+            <label>Optional label
+              <input type="text" name="label" placeholder="Main account">
+            </label>
+          </div>
+          <div class="row" id="otpStep2" hidden>
+            <label>Six-digit code
+              <input type="text" name="code" inputmode="numeric" maxlength="6" placeholder="123456">
+            </label>
+            <label>Referral code (optional)
+              <input type="text" name="referralCode" placeholder="">
+            </label>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn primary" id="btnOtp">Send code</button>
+            <span class="hint" id="otpHint"></span>
+          </div>
+        </form>
+
+        <form class="form" id="formPassword" hidden>
+          <p class="hint">
+            Use the same email and password you use on Infinall. The proxy signs in
+            directly so the account works automatically without copying cookies or tokens.
+          </p>
+          <div class="row">
+            <label>Email
+              <input type="email" name="email" placeholder="you@example.com" required autocomplete="username">
+            </label>
+            <label>Password
+              <input type="password" name="password" required autocomplete="current-password">
+            </label>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn primary">Sign in and add</button>
+            <span class="hint" id="pwHint"></span>
+          </div>
+          <details class="hint">
+            <summary>Signed up without a password?</summary>
+            <p>
+              Switch to the <strong>One-time code</strong> tab above to receive a 6-digit
+              verification code by email and connect your account cleanly.
+            </p>
+          </details>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Connected accounts</h2>
+          <span class="muted" id="accountsCount"></span>
+        </div>
+        <div class="table-wrap">
+          <table class="table" id="accountsTable">
+            <thead>
+              <tr>
+                <th>Account</th><th>Plan</th><th>Status</th><th>Requests</th><th>Last error</th><th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="empty" id="accountsEmpty" hidden>
+          No accounts yet. Add one with the form above.
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-keys" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h2>Create a new key</h2>
+        </div>
+        <form class="form" id="formKey">
+          <div class="row">
+            <label>Key name
+              <input type="text" name="name" placeholder="Main client" required>
+            </label>
+            <label>Requests per minute limit
+              <input type="number" name="rpm" min="0" placeholder="0 means unlimited">
+            </label>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn primary">Create key</button>
+            <span class="hint" id="keyHint"></span>
+          </div>
+        </form>
+        <div class="key-reveal" id="keyReveal" hidden>
+          <div class="key-reveal-head">Key created. It is shown only once.</div>
+          <div class="key-line">
+            <code id="keyValue"></code>
+            <button class="btn small" id="btnCopyKey">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Active keys</h2></div>
+        <div class="table-wrap">
+          <table class="table" id="keysTable">
+            <thead><tr><th>Name</th><th>Prefix</th><th>Requests</th><th>Last used</th><th>Status</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="empty" id="keysEmpty" hidden>No keys yet.</div>
+      </div>
+    </section>
+
+    <section class="view" id="view-models" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h2>Available models</h2>
+          <button class="btn ghost" id="btnReloadModels">Fetch from account</button>
+        </div>
+        <div class="models" id="models"></div>
+        <div class="empty" id="modelsEmpty" hidden>
+          The model list is empty. Add an account and fetch again.
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-logs" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h2>Request log</h2>
+          <select id="logLimit" class="select">
+            <option value="50">50 rows</option>
+            <option value="100" selected>100 rows</option>
+            <option value="300">300 rows</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table class="table" id="logsTable">
+            <thead><tr><th>Time</th><th>Account</th><th>Model</th><th>Tokens</th><th>Result</th><th>Detail</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="empty" id="logsEmpty" hidden>No log entries yet.</div>
+      </div>
+    </section>
+
+    <section class="view" id="view-settings" hidden>
+      <div class="card">
+        <div class="card-head"><h2>Proxy behaviour</h2></div>
+        <form class="form" id="formSettings">
+          <div class="row">
+            <label>Default model
+              <input type="text" name="defaultModel" placeholder="auto">
+            </label>
+          </div>
+          <label class="switch">
+            <input type="checkbox" name="allowLocalWithoutKey">
+            <span>Accept requests from this machine without a key</span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" name="logBodies">
+            <span>Store message text in logs (off keeps the proxy stateless)</span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" name="retryOtherAccounts">
+            <span>Try the next account when one fails</span>
+          </label>
+          <div class="actions">
+            <button type="submit" class="btn primary">Save</button>
+            <span class="hint" id="settingsHint"></span>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Upstream chats</h2>
+          <button class="btn ghost" id="btnPruneChats">Delete old chats</button>
+        </div>
+        <p class="hint">
+          OryvexInfinallProxy keeps one reusable upstream conversation per API key so
+          your account sidebar stays clean. Use this button to prune older chats.
+        </p>
+        <div class="health" id="chatList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Upstream memory</h2>
+          <button class="btn ghost" id="btnClearMemory">Clear now</button>
+        </div>
+        <p class="hint">
+          Upstream memory entries are cleared automatically before each request so
+          conversations remain isolated and your client owns full context.
+        </p>
+        <div class="health" id="memoryList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Backup</h2></div>
+        <div class="actions">
+          <a class="btn ghost" href="/admin/api/export" download="oryvex-infinall-proxy-state.json">Download redacted backup</a>
+          <a class="btn ghost" href="/admin/api/export?secrets=1" download="oryvex-infinall-proxy-state-full.json">Download full backup</a>
+        </div>
+        <p class="hint">The full backup contains account tokens and must be kept private.</p>
+      </div>
+    </section>
+
+    <section class="view" id="view-about" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h2>OryvexInfinallProxy</h2>
+          <span class="muted" id="aboutVersion"></span>
+        </div>
+        <p class="hint">
+          High-reliability, zero-dependency, multi-account OpenAI-compatible proxy by Oryvex.
+          100% offline-first bundled UI with automatic account failover, tool-call translation,
+          and per-key rate limiting.
+        </p>
+
+        <div class="links">
+          <a class="link-row" href="https://github.com/TernuxPJ/OryvexInfinallProxy" target="_blank" rel="noopener noreferrer">
+            <span class="link-ico gh">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/>
+              </svg>
+            </span>
+            <span class="link-text"><strong>GitHub Repository</strong><span>github.com/TernuxPJ/OryvexInfinallProxy</span></span>
+            <span class="chev">›</span>
+          </a>
+
+          <a class="link-row" href="https://github.com/TernuxPJ/OryvexInfinallProxy/releases/latest" target="_blank" rel="noopener noreferrer">
+            <span class="link-ico web">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+            </span>
+            <span class="link-text"><strong>Latest Releases</strong><span>Windows x64 &amp; Linux .deb packages</span></span>
+            <span class="chev">›</span>
+          </a>
+        </div>
+
+        <p class="licence">Released under the MIT License — Oryvex Project.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast-wrap" id="toasts"></div>
+<script type="module" src="/panel/app.js"></script>
+</body>
+</html>
