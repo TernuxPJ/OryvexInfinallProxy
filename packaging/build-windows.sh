@@ -28,6 +28,7 @@ cp -a "$SRC/package.json" "$PKG/package.json"
 # --- launchers -----------------------------------------------------------
 cp -a "$SRC/windows/start.bat" "$PKG/start.bat"
 cp -a "$SRC/windows/start-background.bat" "$PKG/start-background.bat"
+cp -a "$SRC/windows/stop.bat" "$PKG/stop.bat"
 # The startup guard is part of the application surface: it holds the port
 # check, the stale-instance replacement and the runtime probe that keep a
 # Windows install from silently serving an old build.

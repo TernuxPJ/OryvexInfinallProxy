@@ -1,15 +1,16 @@
 @echo off
 setlocal EnableDelayedExpansion
-title OryvexInfinallProxy - background
+chcp 65001 >nul 2>nul
+title OryvexInfinallProxy — Background
 
-REM ---------------------------------------------------------------------------
-REM  Same as start.bat, but keeps the proxy running in the background after the
-REM  window closes, and can stop it again. Useful for a machine that is always
-REM  on.
-REM
-REM    start-background.bat        start the proxy
-REM    start-background.bat stop   stop it
-REM ---------------------------------------------------------------------------
+for /F %%a in ('echo prompt $E ^| cmd') do set "E=%%a"
+set "C_BLUE=%E%[38;2;71;155;255m"
+set "C_COBALT=%E%[38;2;26;123;255m"
+set "C_GREEN=%E%[38;2;46;229;139m"
+set "C_RED=%E%[38;2;255;69;87m"
+set "C_MUTED=%E%[38;2;147;160;184m"
+set "C_BOLD=%E%[1m"
+set "C_RST=%E%[0m"
 
 cd /d "%~dp0"
 
@@ -20,14 +21,11 @@ set "PORT=8787"
 set "HOST=127.0.0.1"
 set "INFPROXY_DATA=%DATA_DIR%"
 
-REM --- resolve a runtime first: stop needs it too --------------------------
 set "NODE_CMD="
-
 if exist "%NODE_EXE%" (
   "%NODE_EXE%" "%~dp0preflight.js" --probe >nul 2>nul
   if not errorlevel 1 set "NODE_CMD=%NODE_EXE%"
 )
-
 if not defined NODE_CMD (
   where node >nul 2>nul
   if not errorlevel 1 (
@@ -35,41 +33,30 @@ if not defined NODE_CMD (
     if not errorlevel 1 set "NODE_CMD=node"
   )
 )
-
 if not defined NODE_CMD (
-  echo   No Node.js that can run this version was found.
-  echo   Run start.bat once; it fetches a portable copy.
+  echo   %C_RED%[ERR]%C_RST% No compatible Node.js found. Run start.bat once to download a portable copy.
   pause
   exit /b 1
 )
 
 if /i "%~1"=="stop" goto :stop
 
-REM --- never stack a second copy on top of a running one --------------------
 "%NODE_CMD%" "%~dp0preflight.js"
 set "PREP=!errorlevel!"
 
 if "!PREP!"=="1" (
-  echo   This version is already running. Opening the panel.
-  REM  Foreground on purpose: --open-panel waits until this build answers and
-  REM  prints what happened, which is the only visible diagnostic if the panel
-  REM  never comes up.
+  echo   %C_GREEN%[OK]%C_RST% Already running — opening Control Panel...
   "%NODE_CMD%" "%~dp0preflight.js" --open-panel
   exit /b 0
 )
-
 if not "!PREP!"=="0" (
-  echo.
-  echo   Port %PORT% is in use by another program.
-  echo   Close that program, then run this file again.
-  echo.
+  echo   %C_RED%[ERR]%C_RST% Port %PORT% is in use by another program.
   pause
   exit /b 1
 )
 
 if not exist "%DATA_DIR%" mkdir "%DATA_DIR%" >nul 2>nul
-
-echo   Starting the proxy in the background...
+echo   %C_BLUE%[..]%C_RST% Starting OryvexInfinallProxy in the background...
 
 powershell -NoProfile -ExecutionPolicy Bypass -Command ^
   "$env:HOST='%HOST%';" ^
@@ -77,28 +64,21 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command ^
   "$env:PORT='%PORT%';" ^
   "Start-Process -FilePath '%NODE_CMD%' -ArgumentList '\"%~dp0src\index.js\"' -WindowStyle Hidden"
 
-REM  Wait for this exact build before opening a browser, so a failed start
-REM  shows its reason here instead of quietly opening the old panel.
 "%NODE_CMD%" "%~dp0preflight.js" --open-panel
 if errorlevel 1 (
-  echo.
-  echo   The proxy did not start. Run start.bat to see why.
-  echo.
+  echo   %C_RED%[ERR]%C_RST% Failed to start. Run start.bat to inspect logs.
   pause
   exit /b 1
 )
 
-echo   Running. Panel: http://127.0.0.1:%PORT%/panel
-echo   Stop it with: start-background.bat stop
+echo   %C_GREEN%[OK]%C_RST% Running in background — Panel: %C_BLUE%http://127.0.0.1:%PORT%/panel%C_RST%
+echo   %C_MUTED%Stop anytime with stop.bat or: start-background.bat stop%C_RST%
 exit /b 0
 
 :stop
-echo   Stopping the proxy...
-REM  Stopping is decided by whichever process holds the port, never by command
-REM  line: an unrelated node program that also happens to run src/index.js must
-REM  not be touched.
+echo   %C_BLUE%[..]%C_RST% Stopping OryvexInfinallProxy...
 powershell -NoProfile -ExecutionPolicy Bypass -Command ^
   "$env:PORT='%PORT%';" ^
   "& '%NODE_CMD%' '%~dp0preflight.js' --stop"
-echo   Done.
+echo   %C_GREEN%[OK]%C_RST% Stopped.
 exit /b 0
